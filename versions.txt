@@ -19,6 +19,7 @@ com.shallwaystudio.nodevideo=677   # NodeVideo 8.9.2 (Premium Pro by @VOIDSTACK)
 com.imaginstudio.imagetools.pixellab=2026010120   # PixelLab 2.2.0 (Premium Pro by @VOIDSTACK)
 com.kin.easynotes=14   # Easy Notes 1.7-fdroid (Premium Pro by @VOIDSTACK)
 ch.protonvpn.android=605202100   # Proton VPN 5.20.21.0 (Premium Pro by @VOIDSTACK)
+com.biomes.vanced=50681101   # Vanced 5.6.81.101 by @VOIDSTACK
 
 com.duolingo=2427   # Duolingo 6.91.4 (Premium Pro by @VOIDSTACK)
 com.truecaller=2627010   # TrueCaller 26.27.5 Gold Unlocked (Mod by @VOIDSTACK)
