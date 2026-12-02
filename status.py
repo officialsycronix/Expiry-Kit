@@ -37,18 +37,33 @@ def sh(*args: str) -> str:
 
 
 def git_blame_dates(path: str) -> dict[int, int]:
-    """line_no (1-based) -> unix ts"""
+    """line_no (1-based) -> unix ts
+
+    git blame --porcelain repeats author-time only for a commit's FIRST
+    appearance; later blocks carry just `sha srcline dstline`. So cache
+    sha -> ts and reuse it for repeated commits.
+    """
     out = sh("git", "blame", "--porcelain", "--", path)
     dates: dict[int, int] = {}
-    ts = None
+    cache: dict[str, int] = {}
+    header = re.compile(r"^(\^?[0-9a-f]{40}) \d+ \d+(?: \d+)?\s*$")
+    cur_sha: str | None = None
+    cur_ts: int | None = None
     line_no = 0
     for ln in out.splitlines():
         if ln.startswith("author-time "):
-            ts = int(ln.split(" ", 1)[1])
+            cur_ts = int(ln.split(" ", 1)[1])
+            if cur_sha is not None:
+                cache[cur_sha] = cur_ts
         elif ln.startswith("\t"):
             line_no += 1
-            if ts is not None:
-                dates[line_no] = ts
+            if cur_ts is not None:
+                dates[line_no] = cur_ts
+        else:
+            m = header.match(ln)
+            if m:
+                cur_sha = m.group(1).lstrip("^")
+                cur_ts = cache.get(cur_sha)  # None if metadata block follows
     return dates
 
 
